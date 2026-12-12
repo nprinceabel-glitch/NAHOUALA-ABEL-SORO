@@ -1,0 +1,478 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic Theme Palettes (default: royal_amber) */
+:root,
+html[data-palette="royal_amber"] {
+  --ges-canvas: #f4f4f6;
+  --ges-header-bg: #0f172a;
+  --ges-header-border: #1e293b;
+  --ges-accent: #f59e0b;
+  --ges-accent-hover: #fbbf24;
+  --ges-accent-ink: #0f172a;
+  --ges-accent-soft: #fef3c7;
+  --ges-accent-border: rgba(245, 158, 11, 0.45);
+}
+
+html.dark,
+html.dark[data-palette="royal_amber"] {
+  --ges-canvas: #020617;
+  --ges-header-bg: #090f1d;
+  --ges-header-border: #1e293b;
+  --ges-accent: #f59e0b;
+  --ges-accent-hover: #fbbf24;
+  --ges-accent-ink: #0f172a;
+  --ges-accent-soft: rgba(245, 158, 11, 0.16);
+  --ges-accent-border: rgba(245, 158, 11, 0.35);
+}
+
+html[data-palette="sanctuary_emerald"] {
+  --ges-canvas: #eef6f2;
+  --ges-header-bg: #062c22;
+  --ges-header-border: #0d4a3a;
+  --ges-accent: #10b981;
+  --ges-accent-hover: #34d399;
+  --ges-accent-ink: #022c22;
+  --ges-accent-soft: #d1fae5;
+  --ges-accent-border: rgba(16, 185, 129, 0.45);
+}
+html.dark[data-palette="sanctuary_emerald"] {
+  --ges-canvas: #021611;
+  --ges-header-bg: #042119;
+  --ges-header-border: #0d4a3a;
+  --ges-accent: #10b981;
+  --ges-accent-hover: #34d399;
+  --ges-accent-ink: #022c22;
+  --ges-accent-soft: rgba(16, 185, 129, 0.16);
+  --ges-accent-border: rgba(16, 185, 129, 0.38);
+}
+
+html[data-palette="sacred_indigo"] {
+  --ges-canvas: #f0f3fb;
+  --ges-header-bg: #131836;
+  --ges-header-border: #272f61;
+  --ges-accent: #6366f1;
+  --ges-accent-hover: #818cf8;
+  --ges-accent-ink: #ffffff;
+  --ges-accent-soft: #e0e7ff;
+  --ges-accent-border: rgba(99, 102, 241, 0.45);
+}
+html.dark[data-palette="sacred_indigo"] {
+  --ges-canvas: #070a1c;
+  --ges-header-bg: #0c1029;
+  --ges-header-border: #232a57;
+  --ges-accent: #818cf8;
+  --ges-accent-hover: #a5b4fc;
+  --ges-accent-ink: #0f172a;
+  --ges-accent-soft: rgba(99, 102, 241, 0.18);
+  --ges-accent-border: rgba(129, 140, 248, 0.38);
+}
+
+html[data-palette="crimson_grace"] {
+  --ges-canvas: #faf2f4;
+  --ges-header-bg: #2b0d17;
+  --ges-header-border: #4c1729;
+  --ges-accent: #e11d48;
+  --ges-accent-hover: #f43f5e;
+  --ges-accent-ink: #ffffff;
+  --ges-accent-soft: #ffe4e6;
+  --ges-accent-border: rgba(225, 29, 72, 0.42);
+}
+html.dark[data-palette="crimson_grace"] {
+  --ges-canvas: #15060b;
+  --ges-header-bg: #210912;
+  --ges-header-border: #4c1729;
+  --ges-accent: #fb7185;
+  --ges-accent-hover: #fda4af;
+  --ges-accent-ink: #1f0710;
+  --ges-accent-soft: rgba(244, 63, 94, 0.18);
+  --ges-accent-border: rgba(251, 113, 133, 0.38);
+}
+
+html[data-palette="olive_peace"] {
+  --ges-canvas: #f3f5ef;
+  --ges-header-bg: #1c2615;
+  --ges-header-border: #334326;
+  --ges-accent: #84cc16;
+  --ges-accent-hover: #a3e635;
+  --ges-accent-ink: #142207;
+  --ges-accent-soft: #ecfccb;
+  --ges-accent-border: rgba(101, 163, 13, 0.45);
+}
+html.dark[data-palette="olive_peace"] {
+  --ges-canvas: #0b1108;
+  --ges-header-bg: #141d0f;
+  --ges-header-border: #2e3d22;
+  --ges-accent: #a3e635;
+  --ges-accent-hover: #bef264;
+  --ges-accent-ink: #142207;
+  --ges-accent-soft: rgba(132, 204, 22, 0.16);
+  --ges-accent-border: rgba(163, 230, 53, 0.38);
+}
+
+html[data-palette="ocean_mission"] {
+  --ges-canvas: #eef5fa;
+  --ges-header-bg: #0b2239;
+  --ges-header-border: #163b5e;
+  --ges-accent: #0ea5e9;
+  --ges-accent-hover: #38bdf8;
+  --ges-accent-ink: #082f49;
+  --ges-accent-soft: #e0f2fe;
+  --ges-accent-border: rgba(14, 165, 233, 0.45);
+}
+html.dark[data-palette="ocean_mission"] {
+  --ges-canvas: #04101c;
+  --ges-header-bg: #07192b;
+  --ges-header-border: #143656;
+  --ges-accent: #38bdf8;
+  --ges-accent-hover: #7dd3fc;
+  --ges-accent-ink: #082f49;
+  --ges-accent-soft: rgba(56, 189, 248, 0.16);
+  --ges-accent-border: rgba(56, 189, 248, 0.38);
+}
+
+html[data-palette="plum_worship"] {
+  --ges-canvas: #f6f1fa;
+  --ges-header-bg: #221036;
+  --ges-header-border: #3d1e5e;
+  --ges-accent: #a855f7;
+  --ges-accent-hover: #c084fc;
+  --ges-accent-ink: #ffffff;
+  --ges-accent-soft: #f3e8ff;
+  --ges-accent-border: rgba(168, 85, 247, 0.45);
+}
+html.dark[data-palette="plum_worship"] {
+  --ges-canvas: #0e0618;
+  --ges-header-bg: #170a26;
+  --ges-header-border: #371b54;
+  --ges-accent: #c084fc;
+  --ges-accent-hover: #d8b4fe;
+  --ges-accent-ink: #1e0836;
+  --ges-accent-soft: rgba(168, 85, 247, 0.18);
+  --ges-accent-border: rgba(192, 132, 252, 0.38);
+}
+
+html[data-palette="obsidian_gold"] {
+  --ges-canvas: #f4f4f1;
+  --ges-header-bg: #09090b;
+  --ges-header-border: #27272a;
+  --ges-accent: #fbbf24;
+  --ges-accent-hover: #fcd34d;
+  --ges-accent-ink: #09090b;
+  --ges-accent-soft: #fef3c7;
+  --ges-accent-border: rgba(251, 191, 36, 0.5);
+}
+html.dark[data-palette="obsidian_gold"] {
+  --ges-canvas: #09090b;
+  --ges-header-bg: #050507;
+  --ges-header-border: #27272a;
+  --ges-accent: #fbbf24;
+  --ges-accent-hover: #fcd34d;
+  --ges-accent-ink: #09090b;
+  --ges-accent-soft: rgba(251, 191, 36, 0.16);
+  --ges-accent-border: rgba(251, 191, 36, 0.42);
+}
+
+.ges-app-canvas {
+  background-color: var(--ges-canvas);
+  transition: background-color 220ms ease;
+}
+
+.ges-app-header {
+  background-color: var(--ges-header-bg);
+  border-color: var(--ges-header-border);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.ges-accent-btn {
+  background-color: var(--ges-accent);
+  color: var(--ges-accent-ink);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.ges-accent-btn:hover {
+  background-color: var(--ges-accent-hover);
+}
+
+.ges-accent-soft {
+  background-color: var(--ges-accent-soft);
+  border-color: var(--ges-accent-border);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ges-canvas);
+    color: #0f172a; /* slate-900 */
+  }
+
+  /* Dark mode base styles & transitions */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html.dark body {
+    background-color: var(--ges-canvas);
+    color: #f8fafc; /* slate-50 */
+  }
+
+  /* Default input text contrast for light inputs without overriding utility text-* classes */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    color: #0f172a;
+  }
+}
+
+/* Protect printable white paper documents, pure_white cards, and QR code boxes in dark mode */
+.keep-white,
+[data-keep-white="true"],
+#midf-printable-receipt,
+#midf-printable-certificate,
+#midf-printable-member-form,
+#midf-printable-transcript,
+.qr-code-box {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Dark mode adaptive surfaces (excluding printable white sheets & explicit dark:bg-* elements) */
+.dark :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/70, .bg-white\/60):not(.keep-white):not([data-keep-white="true"]):not(#midf-printable-receipt):not(#midf-printable-certificate):not(#midf-printable-member-form):not(#midf-printable-transcript):not(.qr-code-box):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: #0f172a; /* slate-900 */
+}
+
+.dark :is(.bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-50\/90, .bg-gray-50):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: #1e293b; /* slate-800 */
+}
+
+.dark :is(.bg-slate-100, .bg-slate-100\/80, .bg-slate-100\/70, .bg-gray-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: #0b1120; /* deep slate */
+}
+
+.dark .bg-slate-200:not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: #334155; /* slate-700 */
+}
+
+/* Adaptive dark-tinted pastel containers so light text remains high-contrast */
+.dark :is(.bg-amber-50, .bg-amber-50\/40, .bg-amber-50\/50, .bg-amber-50\/60, .bg-amber-50\/70, .bg-amber-50\/80, .bg-amber-50\/90, .bg-amber-100, .bg-amber-100\/50, .bg-amber-100\/70):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(180, 83, 9, 0.2);
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+.dark :is(.bg-emerald-50, .bg-emerald-50\/70, .bg-emerald-50\/80, .bg-emerald-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(6, 95, 70, 0.24);
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
+.dark :is(.bg-blue-50, .bg-blue-50\/70, .bg-blue-50\/80, .bg-blue-100, .bg-sky-50, .bg-sky-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(30, 64, 175, 0.24);
+  border-color: rgba(59, 130, 246, 0.38);
+}
+
+.dark :is(.bg-indigo-50, .bg-indigo-50\/70, .bg-indigo-50\/80, .bg-indigo-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(55, 48, 163, 0.26);
+  border-color: rgba(99, 102, 241, 0.38);
+}
+
+.dark :is(.bg-purple-50, .bg-purple-50\/70, .bg-purple-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(107, 33, 168, 0.24);
+  border-color: rgba(168, 85, 247, 0.38);
+}
+
+.dark :is(.bg-rose-50, .bg-rose-50\/70, .bg-rose-100, .bg-red-50, .bg-red-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(159, 18, 57, 0.24);
+  border-color: rgba(244, 63, 94, 0.38);
+}
+
+.dark :is(.bg-teal-50, .bg-teal-50\/70, .bg-teal-100, .bg-orange-50, .bg-orange-100):not(.keep-white):not(.keep-white *):not([class*="dark:bg-"]) {
+  background-color: rgba(15, 118, 110, 0.22);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+/* Adaptive dark-mode text readability (preserving dark ink on bright buttons, badges & explicit dark:text-* overrides) */
+.dark :is(.text-slate-950, .text-slate-900, .text-gray-900, .text-black):not(.keep-white):not(.keep-white *):not([class*="dark:text-"]):not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-300):not(.bg-amber-200):not(.bg-amber-500 *):not(.bg-amber-400 *):not(.bg-amber-300 *):not(.bg-yellow-500):not(.bg-yellow-400):not(.bg-yellow-300):not(.bg-yellow-400 *):not(.bg-emerald-500):not(.bg-emerald-400):not(.bg-emerald-500 *):not(.bg-sky-500):not(.bg-sky-400):not(.bg-sky-500 *):not(.from-amber-500):not(.from-amber-400):not(.from-amber-600):not(.from-amber-500 *):not(.from-amber-400 *):not(.from-amber-600 *) {
+  color: #f1f5f9; /* slate-100 */
+}
+
+.dark .text-slate-800:not(.keep-white):not(.keep-white *):not([class*="dark:text-"]):not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-300):not(.bg-emerald-500):not(.bg-sky-500):not(.from-amber-500):not(.from-amber-400):not(.from-amber-600) {
+  color: #e2e8f0; /* slate-200 */
+}
+
+.dark .text-slate-700:not(.keep-white):not(.keep-white *):not([class*="dark:text-"]):not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-300):not(.bg-emerald-500):not(.bg-sky-500) {
+  color: #cbd5e1; /* slate-300 */
+}
+
+.dark .text-slate-600:not(.keep-white):not(.keep-white *):not([class*="dark:text-"]) {
+  color: #cbd5e1; /* slate-300 for strong legibility on slate-800/900 */
+}
+
+.dark .text-slate-500:not(.keep-white):not(.keep-white *):not([class*="dark:text-"]) {
+  color: #94a3b8; /* slate-400 */
+}
+
+.dark :is(.text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700):not(.keep-white):not(.keep-white *):not([class*="dark:text-"]):not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-300) {
+  color: #fde68a; /* amber-200 */
+}
+
+.dark :is(.text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700):not(.keep-white):not(.keep-white *):not([class*="dark:text-"]):not(.bg-emerald-500):not(.bg-emerald-400) {
+  color: #a7f3d0; /* emerald-200 */
+}
+
+.dark :is(.text-blue-950, .text-blue-900, .text-blue-800, .text-blue-700, .text-indigo-950, .text-indigo-900, .text-indigo-800, .text-teal-950, .text-teal-900, .text-teal-800, .text-teal-700):not(.keep-white):not(.keep-white *):not([class*="dark:text-"]) {
+  color: #bfdbfe; /* blue-200 */
+}
+
+.dark :is(.text-rose-950, .text-rose-900, .text-rose-800, .text-red-950, .text-red-900, .text-red-800):not(.keep-white):not(.keep-white *):not([class*="dark:text-"]) {
+  color: #fecdd3; /* rose-200 */
+}
+
+.dark :is(.text-purple-950, .text-purple-900, .text-purple-800):not(.keep-white):not(.keep-white *):not([class*="dark:text-"]) {
+  color: #e9d5ff; /* purple-200 */
+}
+
+.dark :is(.border-slate-100, .border-slate-200):not(.keep-white):not(.keep-white *):not([class*="dark:border-"]) {
+  border-color: #334155; /* slate-700 */
+}
+
+.dark .border-slate-300:not(.keep-white):not(.keep-white *):not([class*="dark:border-"]) {
+  border-color: #475569; /* slate-600 */
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not(.keep-white):not(.keep-white *):not(.bg-slate-950):not(.bg-slate-900):not([class*="dark:bg-"]),
+.dark select:not(.keep-white):not(.keep-white *):not(.bg-slate-950):not(.bg-slate-900):not([class*="dark:bg-"]),
+.dark textarea:not(.keep-white):not(.keep-white *):not(.bg-slate-950):not(.bg-slate-900):not([class*="dark:bg-"]) {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide everything on page by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Make print targets and their contents visible */
+  #midf-printable-receipt,
+  #midf-printable-receipt *,
+  #midf-printable-member-badge,
+  #midf-printable-member-badge *,
+  #midf-printable-certificate,
+  #midf-printable-certificate *,
+  #midf-printable-member-form,
+  #midf-printable-member-form *,
+  #midf-batch-print-root,
+  #midf-batch-print-root *,
+  .batch-a4-sheet,
+  .batch-a4-sheet * {
+    visibility: visible !important;
+  }
+
+  /* Position single-document print targets at the top of the printed page */
+  #midf-printable-receipt,
+  #midf-printable-member-badge,
+  #midf-printable-certificate,
+  #midf-printable-member-form {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 12px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Multi-page batch print sheets container */
+  #midf-batch-print-overlay {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  #midf-batch-print-modal-shell {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  #midf-batch-print-root {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .batch-a4-sheet {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 210mm !important;
+    min-height: auto !important;
+    margin: 0 auto !important;
+    padding: 4mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .batch-a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Force hide all modals overlays, controls and buttons */
+  .no-print,
+  button,
+  nav,
+  header,
+  [role="dialog"] > div:first-child:not(#midf-printable-member-form) {
+    display: none !important;
+  }
+}
